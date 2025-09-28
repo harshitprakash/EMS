@@ -12,14 +12,19 @@ exports.userMiddleware =async(req,res,next)=>{
         const user = await User.findById(decoded.id);
         if(!user)return res.status(401).json({message:"unauthorized"});
 
-        req.user = user;
+       req.user = { _id: decoded.id, role: decoded.role };
         next();
     }
     catch(err){
         return res.status(403).json({message:"Invalid Token",err});
     }
 };
-
+exports.userRole = async(req,res,next)=>{
+    if(req.user.role !== "user"){
+        return res.status(403).json({message:"Access denied"});
+    }
+    next();
+}
 exports.adminRole = async(req,res,next)=>{
     if(req.user.role !== "admin"){
         return res.status(403).json({message:"Access denied"});

@@ -48,7 +48,7 @@ exports.createUser= async(req,res)=>{
         return res.status(400).json({ errors: errors.array() });
     }
   try{
-    const {name, email, password,role} = req.body;
+    const {name, email, password, designation, salary,role} = req.body;
     
     const existingUser = await User.findOne({email});
     if(existingUser)return res.status(400).json({message:"user already exist"});
@@ -59,11 +59,13 @@ exports.createUser= async(req,res)=>{
       name,
       email,
       password:hashedPassword,
+      designation,
+      salary,
       role: role||"user",
     });
     res.status(200).json({
       message:"User created successfully",
-      user:{_id:user._id,name:user.name,email:user.email,role:user.role},
+      user:{_id:user._id,name:user.name,email:user.email,designation:user.designation,salary:user.salary,role:user.role},
     });
   }
   catch(err){
